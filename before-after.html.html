@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Technical Editing Sample — Before &amp; After</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;0,6..72,500;1,6..72,300;1,6..72,400&family=Archivo:wght@400;500;600&family=IBM+Plex+Mono:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#17161B;
+    --surface:#201F26;
+    --slip:#1B1A20;
+    --line:#2F2D37;
+    --text:#E7E2D8;
+    --muted:#8F897E;
+    --garnet:#B4635F;
+    --garnet-dim:rgba(180,99,95,.14);
+    --sage:#8FAB8C;
+    --sage-dim:rgba(143,171,140,.12);
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  @media (prefers-reduced-motion: reduce){html{scroll-behavior:auto;} .rise{animation:none!important;opacity:1!important;}}
+  body{
+    background:var(--ink);
+    color:var(--text);
+    font-family:'Archivo',sans-serif;
+    font-size:15px;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:880px;margin:0 auto;padding:0 24px;}
+
+  /* ---------- header ---------- */
+  header{padding:72px 0 48px;border-bottom:1px solid var(--line);}
+  .eyebrow{
+    font-size:11px;letter-spacing:.22em;text-transform:uppercase;
+    color:var(--muted);font-weight:600;margin-bottom:20px;
+  }
+  h1{
+    font-family:'Newsreader',serif;font-weight:400;
+    font-size:clamp(30px,5vw,44px);line-height:1.15;letter-spacing:-.01em;
+    max-width:640px;
+  }
+  h1 em{font-style:italic;font-weight:300;color:var(--muted);}
+  .lede{
+    margin-top:20px;max-width:560px;color:var(--muted);font-size:15px;
+  }
+  .lede strong{color:var(--text);font-weight:500;}
+
+  /* ---------- scope strip ---------- */
+  .scope{
+    display:grid;grid-template-columns:repeat(4,1fr);
+    border-bottom:1px solid var(--line);
+  }
+  .scope div{padding:20px 16px 22px;border-left:1px solid var(--line);}
+  .scope div:first-child{border-left:none;padding-left:0;}
+  .scope .n{font-family:'Newsreader',serif;font-size:28px;font-weight:400;}
+  .scope .l{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-top:2px;}
+
+  /* ---------- sections ---------- */
+  section{padding:56px 0 8px;}
+  .sect-head{display:flex;align-items:baseline;gap:16px;margin-bottom:8px;}
+  .sect-tag{
+    font-family:'IBM Plex Mono',monospace;font-size:12px;color:var(--muted);
+    white-space:nowrap;
+  }
+  h2{
+    font-family:'Newsreader',serif;font-weight:400;font-size:26px;letter-spacing:-.01em;
+  }
+  .sect-note{color:var(--muted);max-width:620px;margin:10px 0 28px;}
+  .sect-note strong{color:var(--text);font-weight:500;}
+
+  /* ---------- before/after pair ---------- */
+  .pair{
+    display:grid;grid-template-columns:1fr 1fr;gap:1px;
+    background:var(--line);border:1px solid var(--line);border-radius:6px;
+    overflow:hidden;margin-bottom:20px;
+  }
+  @media(max-width:680px){.pair{grid-template-columns:1fr;}}
+  .slip{background:var(--slip);padding:22px 22px 24px;}
+  .slip.after{background:var(--surface);}
+  .slip-label{
+    display:flex;align-items:center;gap:8px;
+    font-size:10px;letter-spacing:.2em;text-transform:uppercase;font-weight:600;
+    margin-bottom:14px;
+  }
+  .slip-label::before{content:"";width:16px;height:1px;}
+  .slip.before .slip-label{color:var(--garnet);}
+  .slip.before .slip-label::before{background:var(--garnet);}
+  .slip.after .slip-label{color:var(--sage);}
+  .slip.after .slip-label::before{background:var(--sage);}
+  .slip-src{
+    font-family:'IBM Plex Mono',monospace;font-size:10.5px;color:var(--muted);
+    margin-bottom:12px;
+  }
+  .excerpt{
+    font-family:'IBM Plex Mono',monospace;font-size:13px;line-height:1.75;
+    color:#CFCAC0;
+  }
+  .excerpt p{margin-bottom:8px;}
+  .excerpt p:last-child{margin-bottom:0;}
+  .excerpt .h{color:var(--text);font-weight:500;}
+  mark{
+    font-style:normal;border-radius:2px;padding:0 3px;
+  }
+  mark.err{
+    background:var(--garnet-dim);color:var(--garnet);
+    text-decoration:underline;text-decoration-style:wavy;text-decoration-thickness:1px;
+    text-underline-offset:3px;
+  }
+  mark.fix{background:var(--sage-dim);color:var(--sage);}
+  .ghost{color:#575360;}
+  .query{
+    font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--muted);
+    border-left:2px solid var(--sage);padding:2px 0 2px 10px;margin-top:14px;
+  }
+  .query b{color:var(--sage);font-weight:500;}
+
+  /* ---------- method ---------- */
+  .method{
+    border-top:1px solid var(--line);margin-top:48px;padding:56px 0 64px;
+  }
+  .method-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:32px;margin-top:28px;}
+  @media(max-width:680px){.method-grid{grid-template-columns:1fr;gap:24px;}}
+  .method-grid h3{
+    font-family:'Newsreader',serif;font-weight:500;font-size:17px;margin-bottom:8px;
+  }
+  .method-grid p{color:var(--muted);font-size:14px;}
+
+  footer{
+    border-top:1px solid var(--line);padding:28px 0 48px;
+    display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
+    font-size:12px;color:var(--muted);
+  }
+
+  .rise{opacity:0;animation:rise .7s ease forwards;}
+  @keyframes rise{from{opacity:0;transform:translateY(10px);}to{opacity:1;transform:none;}}
+  .d1{animation-delay:.08s}.d2{animation-delay:.16s}.d3{animation-delay:.24s}
+</style>
+</head>
+<body>
+
+<header class="wrap">
+  <p class="eyebrow rise">Technical Editing · Before &amp; After Preview</p>
+  <h1 class="rise d1">Grade 5 Oklahoma Science<br><em>Teacher Support Book — copyedit pass</em></h1>
+  <p class="lede rise d2">A representative sample of one editorial pass across the 36-page supplemental activities book. Each pair shows the manuscript <strong>as received</strong> and <strong>as delivered</strong>, with author queries preserved where content decisions belong to the publisher.</p>
+</header>
+
+<div class="wrap scope rise d3">
+  <div><span class="n">36</span><div class="l">Pages reviewed</div></div>
+  <div><span class="n">7</span><div class="l">Chapters</div></div>
+  <div><span class="n">40+</span><div class="l">Corrections</div></div>
+  <div><span class="n">4</span><div class="l">Issue classes</div></div>
+</div>
+
+<!-- 1. character corruption -->
+<section class="wrap">
+  <div class="sect-head"><span class="sect-tag">01</span><h2>Character corruption</h2></div>
+  <p class="sect-note">A conversion artifact replaced the letter <strong>“o”</strong> with a bullet character (•) in short words throughout Chapters 2–7 — <strong>35 affected paragraphs</strong>, including teacher scripts read aloud in class. All instances corrected and re-verified with a full-document search.</p>
+
+  <div class="pair">
+    <div class="slip before">
+      <div class="slip-label">Before</div>
+      <div class="slip-src">Ch. 3 · Teacher Launch, p. 14</div>
+      <div class="excerpt">
+        <p>"What <mark class="err">d•</mark> you think will happen if I let <mark class="err">g•</mark> of this ball?"</p>
+        <p>Allow students <mark class="err">t•</mark> predict.</p>
+      </div>
+    </div>
+    <div class="slip after">
+      <div class="slip-label">After</div>
+      <div class="slip-src">Delivered</div>
+      <div class="excerpt">
+        <p>"What <mark class="fix">do</mark> you think will happen if I let <mark class="fix">go</mark> of this ball?"</p>
+        <p>Allow students <mark class="fix">to</mark> predict.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="pair">
+    <div class="slip before">
+      <div class="slip-label">Before</div>
+      <div class="slip-src">Ch. 2 · Teacher Reflection, p. 13</div>
+      <div class="excerpt">
+        <p>Explain that physical changes <mark class="err">d•</mark> not create new substances.</p>
+      </div>
+    </div>
+    <div class="slip after">
+      <div class="slip-label">After</div>
+      <div class="slip-src">Delivered</div>
+      <div class="excerpt">
+        <p>Explain that physical changes <mark class="fix">do</mark> not create new substances.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 2. missing content -->
+<section class="wrap">
+  <div class="sect-head"><span class="sect-tag">02</span><h2>Missing content</h2></div>
+  <p class="sect-note">Chapters 1–2 list terms under <strong>Key Vocabulary</strong>; Chapters 3–7 carry the heading with nothing beneath it. Terms were reconstructed from each chapter’s own lesson text and flagged as author queries rather than inserted silently. An empty <strong>Examples</strong> list in Chapter 7 was flagged the same way.</p>
+
+  <div class="pair">
+    <div class="slip before">
+      <div class="slip-label">Before</div>
+      <div class="slip-src">Ch. 4 · Chapter Overview, p. 18</div>
+      <div class="excerpt">
+        <p class="h">Key Vocabulary</p>
+        <p class="ghost">[no entries]</p>
+        <p class="h">Materials</p>
+        <p>Water cycle picture cards…</p>
+      </div>
+    </div>
+    <div class="slip after">
+      <div class="slip-label">After</div>
+      <div class="slip-src">Delivered</div>
+      <div class="excerpt">
+        <p class="h">Key Vocabulary</p>
+        <p><mark class="fix">Evaporation · Condensation · Precipitation · Collection</mark></p>
+      </div>
+      <p class="query"><b>AQ:</b> Terms drawn from this chapter’s sequencing activity and sentence stems — please confirm against the core textbook’s vocabulary list.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 3. consistency -->
+<section class="wrap">
+  <div class="sect-head"><span class="sect-tag">03</span><h2>Structural consistency</h2></div>
+  <p class="sect-note">Chapter 7 drifted from the template established in Chapters 1–6: the Chapter Connection repeats the chapter title as a run-in, and the Learning Objective switches to a <strong>“Students will:”</strong> construction no other chapter uses. Both normalized to match the series. Quotation marks (straight vs. curly) and a stray footer variant on p. 27 were also standardized.</p>
+
+  <div class="pair">
+    <div class="slip before">
+      <div class="slip-label">Before</div>
+      <div class="slip-src">Ch. 7 · Chapter Overview, p. 32</div>
+      <div class="excerpt">
+        <p><span class="h">Chapter Connection</span>&ensp;<mark class="err">People and the Environment: People</mark> use Earth's resources every day.</p>
+        <p><span class="h">Learning Objective</span>&ensp;<mark class="err">Students will: Identify</mark> simple environmental problems.</p>
+      </div>
+    </div>
+    <div class="slip after">
+      <div class="slip-label">After</div>
+      <div class="slip-src">Delivered</div>
+      <div class="excerpt">
+        <p><span class="h">Chapter Connection</span>&ensp;<mark class="fix">People</mark> use Earth's resources every day.</p>
+        <p><span class="h">Learning Objective</span>&ensp;<mark class="fix">Identify</mark> simple environmental problems.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 4. production cleanup -->
+<section class="wrap">
+  <div class="sect-head"><span class="sect-tag">04</span><h2>Production cleanup</h2></div>
+  <p class="sect-note">Items that would surface at print or distribution: a blank page following the table of contents, an internal production note left in the TOC, and missing terminal punctuation in teacher-preparation steps.</p>
+
+  <div class="pair">
+    <div class="slip before">
+      <div class="slip-label">Before</div>
+      <div class="slip-src">Table of Contents, p. 3</div>
+      <div class="excerpt">
+        <p class="h">Navigation Note</p>
+        <p><mark class="err">In Microsoft Word, use the Navigation Panel or update the Table of Contents field if page numbers are needed.</mark></p>
+      </div>
+    </div>
+    <div class="slip after">
+      <div class="slip-label">After</div>
+      <div class="slip-src">Delivered</div>
+      <div class="excerpt">
+        <p class="ghost">[production note removed; TOC field updated with final page numbers; blank p. 4 deleted]</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- method -->
+<div class="wrap method">
+  <div class="sect-head"><span class="sect-tag">—</span><h2>How the pass was run</h2></div>
+  <div class="method-grid">
+    <div>
+      <h3>Mechanical sweep</h3>
+      <p>Full-document search for the corruption pattern, punctuation, and quotation style — every instance corrected, then re-verified so nothing reads aloud wrong in a classroom.</p>
+    </div>
+    <div>
+      <h3>Structural audit</h3>
+      <p>Each chapter checked against the template set by Chapter 1: overview fields, section order, headings, footers, and pagination.</p>
+    </div>
+    <div>
+      <h3>Queries, not guesses</h3>
+      <p>Where a fix required a content decision — reconstructed vocabulary, missing examples — the correction is proposed and flagged as an author query, never made silently.</p>
+    </div>
+  </div>
+</div>
+
+<footer class="wrap">
+  <span>Technical editing sample · Reiley Behrns-Miller</span>
+  <span>Full redline and clean copy available on request</span>
+</footer>
+
+</body>
+</html>
